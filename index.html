@@ -1,0 +1,1572 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>+150 Bonecas de Papel — prontas pra imprimir e entregar pra sua filha se divertir</title>
+  <meta name="description" content="+150 bonecas de papel imprimíveis em A4 com guarda-roupa completo em 30 temas. Imprime, recorta e veste em 5 minutos. Acesso imediato e garantia de 30 dias.">
+
+  <!-- ===== Otimização de carregamento ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="preconnect" href="https://i.postimg.cc" crossorigin="">
+  <link rel="dns-prefetch" href="https://i.postimg.cc">
+
+  <!-- Preload do mockup hero (LCP element) -->
+  <link rel="preload" as="image" href="https://i.postimg.cc/vZ2JGNKJ/UPDT-Mockup-Completo-Bonecas-de-Papel-(1).webp" fetchpriority="high" type="image/webp">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS pré-compilado (gerado em build, não roda JIT no browser) -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    :root {
+      --primary:        #39B574;
+      --primary-hover:  #2E9D5F;
+      --secondary:      #E7B66F;
+      --accent:         #F1C40F;
+      --urgency:        #EE6352;
+      --danger:         #FF2C2C;
+      --background:        #3A1B09;
+      --background-soft:   #F6F0DA;
+      --background-light:  #FDF6F7;
+      --background-mint:   #F6FFF6;
+      --text:        #202020;
+      --text-body:   #333333;
+      --text-invert: #FCFCFC;
+      --text-muted:  rgba(58, 27, 9, 0.6);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --shadow-cta: 0 6px 16px rgba(57,181,116,.35);
+      --grad-bg:    radial-gradient(ellipse at top, #4A2410 0%, #3A1B09 60%, #2A1306 100%);
+      --grad-cta:   linear-gradient(180deg, #39B574 0%, #2E9D5F 100%);
+      --grad-badge: linear-gradient(135deg, #F08947 0%, #E7B66F 100%);
+      --grad-alert: linear-gradient(90deg, #EE6352 0%, #E55747 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* ===== Paleta Boneca de Papel ===== */
+    .bg-pink-brand    { background-color: #FF6BA8 !important; }
+    .bg-pink-soft     { background-color: #FBDEDA !important; }
+    .bg-purple-deep   { background-color: #4A2A5C !important; }
+    .bg-purple-darker { background-color: #2A1638 !important; }
+    .bg-mint-soft     { background-color: #F6FFF6 !important; }
+    .bg-cream-warm    { background-color: #FDF6F7 !important; }
+    .text-pink-brand  { color: #FF6BA8 !important; }
+    .text-gold-soft   { color: #F4C84A !important; }
+    .border-pink-soft { border-color: #FBDEDA !important; }
+
+    body {
+      background: var(--background);
+      background-image: var(--grad-bg);
+      color: var(--text-invert);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2 { font-weight: 800; line-height: 1.05; letter-spacing: -0.5px; }
+    h3, h4 { font-weight: 700; line-height: 1.2; }
+
+    /* CTA Primário */
+    .cta {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 18px 36px;
+      font: 600 18px/1.2 var(--font-sans);
+      border-radius: 3px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-cta);
+      transition: all 0.25s cubic-bezier(.4,0,.2,1);
+    }
+    .cta:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(57,181,116,0.45);
+    }
+    .cta:active { transform: translateY(0); }
+
+    /* Carrossel de modelos (auto-scroll via JS + drag/swipe manual) */
+    .marquee {
+      overflow-x: auto;
+      overflow-y: hidden;
+      cursor: grab;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      /* Permite pan em ambos os eixos — o browser tem axis-lock nativo:
+         gesto horizontal → swipa o carrossel; gesto vertical → rola a página. */
+      touch-action: pan-x pan-y;
+    }
+    .marquee::-webkit-scrollbar { display: none; }
+    .marquee.is-dragging { cursor: grabbing; user-select: none; }
+    .marquee__track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+    }
+    .lamp-card {
+      width: 240px;
+      height: 340px;            /* proporção A4 (1:√2 ≈ 1:1.414) */
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      flex-shrink: 0;
+      position: relative;
+    }
+    .lamp-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .lamp-card { width: 200px; height: 283px; }
+    }
+
+    /* Galeria de ambientes — grid 2x2 */
+    .ambient-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 900px;
+      margin-inline: auto;
+    }
+    .ambient-strip img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    @media (max-width: 640px) {
+      .ambient-strip { gap: 10px; }
+      .ambient-strip img { aspect-ratio: 1 / 1; }
+    }
+
+    /* Ícone check verde redondo */
+    .check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* FAQ */
+    .faq-item { border-bottom: 1px solid rgba(58,27,9,0.12); }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      background: none;
+      border: none;
+      color: #3A1B09;
+      font: 600 18px/1.4 var(--font-sans);
+      cursor: pointer;
+      text-align: left;
+    }
+    .faq-chevron { transition: transform 0.3s ease; flex-shrink: 0; margin-left: 16px; }
+    .faq-question[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      color: rgba(58,27,9,0.80);
+      font: 400 16px/1.6 var(--font-sans);
+    }
+    .faq-answer.open { max-height: 600px; padding-bottom: 20px; }
+
+    /* Hero highlight */
+    .highlight-yellow { color: var(--accent); }
+
+    /* Pulse no badge "MAIS VENDIDO" */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(57,181,116,0.55); }
+      50%      { box-shadow: 0 0 0 10px rgba(57,181,116,0); }
+    }
+    .pulse-glow { animation: pulse-glow 2s infinite; }
+
+    /* Stars */
+    .stars { color: var(--accent); letter-spacing: 1px; font-size: 20px; }
+
+    /* ===== Carrossel de Depoimentos ===== */
+    .testi-carousel {
+      position: relative;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .testi-viewport {
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    .testi-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(.4,0,.2,1);
+      will-change: transform;
+    }
+    .testi-slide {
+      min-width: 100%;
+      flex: 0 0 100%;
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(58,27,9,0.08);
+      border: 1px solid rgba(58,27,9,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .testi-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      background: #FBDEDA;
+    }
+    .testi-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(135deg, #FBDEDA 0%, #FFE5EE 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(58,27,9,0.35);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      padding: 14px;
+    }
+    .testi-content {
+      padding: 20px 22px 24px;
+    }
+    .testi-content .stars { display: block; margin-bottom: 10px; }
+    .testi-quote {
+      font-style: italic;
+      color: #333;
+      font-size: 15px;
+      line-height: 1.55;
+      margin: 0 0 16px 0;
+    }
+    .testi-author { font-weight: 700; font-size: 14px; color: #3A1B09; margin: 0; }
+    .testi-relation { font-size: 12px; color: #666; margin: 2px 0 0 0; }
+
+    /* Setas */
+    .testi-arrow {
+      position: absolute;
+      top: 38%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid rgba(58,27,9,0.10);
+      box-shadow: 0 4px 12px rgba(58,27,9,0.15);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3A1B09;
+      font-size: 22px;
+      font-weight: bold;
+      z-index: 5;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .testi-arrow:hover { background: #FBDEDA; transform: translateY(-50%) scale(1.05); }
+    .testi-arrow:active { transform: translateY(-50%) scale(0.95); }
+    .testi-arrow-prev { left: -8px; }
+    .testi-arrow-next { right: -8px; }
+    @media (min-width: 768px) {
+      .testi-arrow-prev { left: -28px; }
+      .testi-arrow-next { right: -28px; }
+    }
+
+    /* Indicadores (dots) */
+    .testi-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .testi-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(58,27,9,0.20);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+    .testi-dot.active {
+      background: #FF6BA8;
+      width: 28px;
+      border-radius: 5px;
+    }
+
+    /* Mockup do catálogo (hero / cards) */
+    .mockup-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .mockup-wrap img {
+      display: block;
+    }
+    .mockup-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #3A1B09;
+      font-weight: 800;
+      line-height: 1;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      transform: rotate(12deg);
+      background: linear-gradient(135deg, #F08947 0%, #E7B66F 100%);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    }
+    .mockup-badge .num {
+      font-size: 22px;
+      margin-bottom: 2px;
+    }
+    @media (min-width: 768px) {
+      .mockup-badge { width: 110px; height: 110px; font-size: 12px; }
+      .mockup-badge .num { font-size: 28px; }
+    }
+
+    /* Compact countdown inline */
+    .cd-inline {
+      display: inline-flex;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .cd-inline .cd-box {
+      background: rgba(0,0,0,0.18);
+      padding: 6px 10px;
+      border-radius: 6px;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    /* ===== Anti-clone: desabilita seleção de texto e drag-fantasma das imagens ===== */
+    html, body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;       /* iOS: bloqueia menu de "salvar imagem" */
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Permite seleção em inputs caso adicione no futuro */
+    input, textarea, [contenteditable="true"] {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    img {
+      -webkit-user-drag: none;
+      -khtml-user-drag: none;
+      -moz-user-drag: none;
+      -o-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+      pointer-events: none;              /* impede drag-fantasma; carrossel arrasta o container */
+    }
+  </style>
+
+  <!-- ===== UTMify Pixel ===== -->
+  <script>
+    window.pixelId = "6a458b96b1cec4ba12829c4c";
+    var a = document.createElement("script");
+    a.setAttribute("async", "");
+    a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script>
+
+  <script
+    src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+    data-utmify-prevent-xcod-sck
+    data-utmify-prevent-subids
+    async
+    defer
+  ></script>
+</head>
+
+<body class="font-sans">
+
+  <!-- =====================================
+       1. BARRA DE URGÊNCIA SUPERIOR
+       ===================================== -->
+  <div class="flex w-full items-center justify-center gap-1.5 bg-[#FF2C2C] px-3 py-3 text-xs md:text-base uppercase tracking-wide text-white font-normal whitespace-nowrap">
+    <span aria-hidden="true">🔥</span>
+    <span>ÚLTIMAS VAGAS COM DESCONTO — a oferta pode sair do ar hoje <span id="today-date">03/07/2026</span></span>
+  </div>
+
+  <!-- =====================================
+       2. HERO SECTION
+       ===================================== -->
+  <section class="bg-white px-5 py-12 md:py-16">
+    <div class="mx-auto flex max-w-container flex-col items-center gap-6 text-center">
+
+      <span class="rounded-full bg-pink-brand px-6 py-2 text-xs md:text-sm font-bold uppercase tracking-wide text-white">
+        Bonecas de Papel
+      </span>
+
+      <h1 class="text-[28px] md:text-[44px] font-extrabold leading-[1.05] text-[#3A1B09]">
+        <span class="text-pink-brand">+150 Bonecas de Papel</span> pra sua filha largar o celular <span class="italic">HOJE</span> — sem briga, sem birra, sem choro
+      </h1>
+
+      <p class="italic text-[#3A1B09]/80 text-base md:text-lg">
+        Imprime, recorta e veste em 5 minutos. <strong>É a brincadeira que já tirou o celular da mão de milhares de crianças — e pode tirar da sua filha ainda hoje.</strong>
+      </p>
+
+      <!-- Mockup + selo -->
+      <div class="mockup-wrap mt-4">
+        <img src="images/UPDT-Mockup-Completo-Bonecas-de-Papel-%281%29.webp" alt="Mockup da Coleção +150 Bonecas de Papel" width="360" height="440" fetchpriority="high" decoding="sync" loading="eager" draggable="false">
+      </div>
+
+      <ul class="mt-2 inline-flex flex-col gap-2 text-left text-[#3A1B09] text-sm md:text-base mx-auto">
+        <li class="flex items-center gap-2"><span class="check">✓</span><span>+150 bonecas em 30 temas diferentes (princesa, fada, sereia, bailarina, unicórnio...)</span></li>
+        <li class="flex items-center gap-2"><span class="check">✓</span><span>+450 acessórios em 30 temas diferentes (festa do pijama, praia, ballet, escola, aniversário...)</span></li>
+        <li class="flex items-center gap-2"><span class="check">✓</span><span>+300 roupas em 30 temas diferentes (fazenda, espaço, super-herói, natal, halloween...)</span></li>
+        <li class="flex items-center gap-2"><span class="check">✓</span><span>Método de uso em 3 passos (imprime, recorta e veste)</span></li>
+        <li class="flex items-center gap-2"><span class="check">✓</span><span>Pode imprimir em folha A4 normal em qualquer impressora de bairro</span></li>
+        <li class="flex items-center gap-2"><span class="check">✓</span><span>Acesso imediato no seu WhatsApp e e-mail</span></li>
+      </ul>
+
+      <a href="#oferta" class="cta mt-4 w-full max-w-[420px] md:w-auto text-center">
+        Quero Tirar o Celular da Mão Dela Agora
+      </a>
+
+      <p class="text-[#3A1B09]/70 text-sm">
+        Você recebe tudo na hora, direto no seu
+        <img src="images/whatssap-selo.png" alt="WhatsApp" class="inline-block h-5 w-5 align-middle mx-0.5" draggable="false">
+        WhatsApp e no seu
+        <img src="images/gmail-selo.png" alt="E-mail" class="inline-block h-5 w-5 align-middle mx-0.5" draggable="false">
+        e-mail
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================
+       3. CARROSSEL DE MODELOS (3 LINHAS)
+       ===================================== -->
+  <section class="bg-pink-soft px-0 py-14 md:py-20">
+    <div class="mx-auto max-w-container px-5 text-center mb-8">
+      <h2 class="text-[#3A1B09] text-2xl md:text-4xl font-extrabold uppercase tracking-tight">
+        Veja algumas das bonecas<br class="hidden md:block"> que sua filha vai poder brincar hoje
+      </h2>
+      <ul class="mt-6 inline-flex flex-col gap-2 text-left text-[#3A1B09] text-sm md:text-base mx-auto">
+        <li class="flex items-center gap-2"><span class="check">✓</span><span>+150 bonecas divididas em 30 temas (5 bonecas por tema)</span></li>
+        <li class="flex items-center gap-2"><span class="check">✓</span><span>Cada uma com guarda-roupa completo (2 conjuntos, 3 acessórios, cabelo e sapatos)</span></li>
+        <li class="flex items-center gap-2"><span class="check">✓</span><span>Ilustração kawaii colorida, feita pra prender o olhar e tirar do celular</span></li>
+      </ul>
+    </div>
+
+    <!-- Carrossel 1 (D01-D05) -->
+    <div class="marquee mb-8">
+      <div class="marquee__track">
+        <div class="lamp-card"><img src="images/img-01-carrossel.webp" alt="Boneca de papel 1" draggable="false"></div>
+        <div class="lamp-card"><img src="images/img-02-carrossel.webp" alt="Boneca de papel 2" draggable="false"></div>
+        <div class="lamp-card"><img src="images/img-03-carrossel.webp" alt="Boneca de papel 3" draggable="false"></div>
+        <div class="lamp-card"><img src="images/img-04-carrossel.webp" alt="Boneca de papel 4" draggable="false"></div>
+        <div class="lamp-card"><img src="images/img-05-carrossel.webp" alt="Boneca de papel 5" draggable="false"></div>
+        <!-- duplicação -->
+        <div class="lamp-card"><img src="images/img-01-carrossel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/img-02-carrossel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/img-03-carrossel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/img-04-carrossel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/img-05-carrossel.webp" alt="" aria-hidden="true" draggable="false"></div>
+      </div>
+    </div>
+
+    <!-- Carrossel 2 (D06-D10, reverso) -->
+    <div class="marquee marquee--reverse mb-4">
+      <div class="marquee__track">
+        <div class="lamp-card"><img src="images/D06-Boneca-de-Papel.webp" alt="Boneca de papel 6" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D07-Boneca-de-Papel.webp" alt="Boneca de papel 7" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D08-Boneca-de-Papel.webp" alt="Boneca de papel 8" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D09-Boneca-de-Papel.webp" alt="Boneca de papel 9" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D10-Boneca-de-Papel.webp" alt="Boneca de papel 10" draggable="false"></div>
+        <!-- duplicação -->
+        <div class="lamp-card"><img src="images/D06-Boneca-de-Papel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D07-Boneca-de-Papel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D08-Boneca-de-Papel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D09-Boneca-de-Papel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D10-Boneca-de-Papel.webp" alt="" aria-hidden="true" draggable="false"></div>
+      </div>
+    </div>
+
+    <!-- Carrossel 3 (D11-D15, lento) -->
+    <div class="marquee marquee--slow mb-2">
+      <div class="marquee__track">
+        <div class="lamp-card"><img src="images/D11-Boneca-de-Papel.webp" alt="Boneca de papel 11" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D12-Boneca-de-Papel.webp" alt="Boneca de papel 12" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D13-Boneca-de-Papel.webp" alt="Boneca de papel 13" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D14-Boneca-de-Papel.webp" alt="Boneca de papel 14" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D15-Boneca-de-Papel.webp" alt="Boneca de papel 15" draggable="false"></div>
+        <!-- duplicação -->
+        <div class="lamp-card"><img src="images/D11-Boneca-de-Papel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D12-Boneca-de-Papel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D13-Boneca-de-Papel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D14-Boneca-de-Papel.webp" alt="" aria-hidden="true" draggable="false"></div>
+        <div class="lamp-card"><img src="images/D15-Boneca-de-Papel.webp" alt="" aria-hidden="true" draggable="false"></div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12 px-5">
+      <a href="#oferta" class="cta">Quero Todas Essas Bonecas Agora</a>
+    </div>
+  </section>
+
+  <!-- =====================================
+       4. FEATURES (4 CARDS — GRID 2x2)
+       ===================================== -->
+  <section class="bg-mint-soft px-5 py-14 md:py-16">
+    <div class="mx-auto max-w-container">
+      <h2 class="text-center text-2xl md:text-4xl font-extrabold text-[#3A1B09] uppercase tracking-tight">
+        As +150 bonecas da Coleção Maria Criativa possuem:
+      </h2>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-[640px] mx-auto">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-xl p-5 flex items-start gap-3 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-[#39B574] flex items-center justify-center flex-shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18M3 9h18"></path></svg>
+          </div>
+          <div>
+            <h3 class="text-base md:text-lg font-bold text-[#3A1B09]">Folha A4 escala real</h3>
+            <p class="text-sm text-[#333]/80 mt-1">Imprime em qualquer impressora ou papelaria, sem ajuste.</p>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-white rounded-xl p-5 flex items-start gap-3 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-[#39B574] flex items-center justify-center flex-shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18M6 3v18M18 3v18"></path></svg>
+          </div>
+          <div>
+            <h3 class="text-base md:text-lg font-bold text-[#3A1B09]">Guarda-roupa por boneca</h3>
+            <p class="text-sm text-[#333]/80 mt-1">Conjuntos, acessórios, sapatos e cabelo trocável.</p>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white rounded-xl p-5 flex items-start gap-3 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-[#39B574] flex items-center justify-center flex-shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </div>
+          <div>
+            <h3 class="text-base md:text-lg font-bold text-[#3A1B09]">Truque do dedão</h3>
+            <p class="text-sm text-[#333]/80 mt-1">Um truque simples de mãe pra sua filha poder trocar as roupinhas das bonecas quantas vezes quiser sem risco de rasgar.</p>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="bg-white rounded-xl p-5 flex items-start gap-3 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-[#39B574] flex items-center justify-center flex-shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="13" x2="15" y2="13"></line><line x1="9" y1="17" x2="15" y2="17"></line></svg>
+          </div>
+          <div>
+            <h3 class="text-base md:text-lg font-bold text-[#3A1B09]">Guia de Boas-Vindas</h3>
+            <p class="text-sm text-[#333]/80 mt-1">Um guia direto que pega na sua mão desde a impressão até a primeira boneca vestida em 5 minutos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="#oferta" class="cta">Quero Garantir a Minha Coleção</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       5. BENEFÍCIOS (TRANSFORMAÇÃO)
+       ===================================== -->
+  <section class="bg-white px-5 pt-14 md:pt-20 pb-8 md:pb-10">
+    <div class="mx-auto max-w-container">
+      <div class="bg-pink-soft rounded-3xl px-6 py-12 md:px-10 md:py-14 text-center shadow-sm">
+        <h2 class="text-[#3A1B09] text-2xl md:text-4xl font-extrabold uppercase tracking-tight max-w-2xl mx-auto leading-tight">
+          Com a coleção de +150 Bonecas de Papel você sai da <span class="text-[#39B574]">briga diária pelo celular</span> e ganha tardes inteiras de filha brincando concentrada
+        </h2>
+
+        <ul class="mt-8 inline-flex flex-col gap-2 text-left text-[#3A1B09] mx-auto">
+          <li class="flex items-center gap-2"><span class="check">✓</span><span class="text-sm md:text-base">Para de ouvir <strong>"mãe, dá o celular"</strong> o dia inteiro</span></li>
+          <li class="flex items-center gap-2"><span class="check">✓</span><span class="text-sm md:text-base">Implanta uma brincadeira saudável que aumenta a criatividade da sua filha</span></li>
+          <li class="flex items-center gap-2"><span class="check">✓</span><span class="text-sm md:text-base">Devolve pra sua filha o foco e a atenção que o celular rouba todo dia</span></li>
+          <li class="flex items-center gap-2"><span class="check">✓</span><span class="text-sm md:text-base">Estimula coordenação motora fina ao recortar, montar e vestir as bonecas</span></li>
+          <li class="flex items-center gap-2"><span class="check">✓</span><span class="text-sm md:text-base"><strong>Cria momentos únicos que você e sua filha vão lembrar a vida toda</strong></span></li>
+          <li class="flex items-center gap-2"><span class="check">✓</span><span class="text-sm md:text-base">Trabalha a imaginação da sua filha sem ela perceber que é "atividade"</span></li>
+        </ul>
+
+        <div class="mt-8">
+          <a href="#oferta" class="cta">Quero Acabar com a Briga do Celular Hoje</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       5b. GALERIA DE AMBIENTES
+       ===================================== -->
+  <section class="bg-white px-5 pb-8 md:pb-12">
+    <div class="mx-auto max-w-wide">
+      <div class="ambient-strip">
+        <img src="images/Prova-Social-01-Boneca-de-Papel.webp" alt="Mãe e filha brincando com bonecas de papel 1" width="800" height="600" decoding="async" draggable="false">
+        <img src="images/Prova-Social-02-Boneca-de-Papel.webp" alt="Mãe e filha brincando com bonecas de papel 2" width="800" height="600" decoding="async" draggable="false">
+        <img src="images/Prova-Social-03-Boneca-de-Papel.webp" alt="Menina mostrando bonecas de papel 1" width="800" height="600" decoding="async" draggable="false">
+        <img src="images/Prova-Social-04-Boneca-de-Papel.webp" alt="Menina mostrando bonecas de papel 2" width="800" height="600" decoding="async" draggable="false">
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       6. DOR + COUNTDOWN (FAIXA CORAL)
+       ===================================== -->
+  <section class="bg-[#EE6352] px-5 py-10 md:py-12">
+    <div class="mx-auto max-w-container text-center text-white">
+      <h2 class="text-xl md:text-3xl font-extrabold uppercase tracking-tight leading-tight">
+        Cada dia que passa é mais um dia de tela, mais uma birra e mais uma chance perdida de tarde em família
+      </h2>
+      <p class="mt-3 text-sm md:text-base uppercase tracking-wider opacity-90">
+        ⚠️ Oferta com desconto pode encerrar a qualquer momento — garanta agora
+      </p>
+      <div id="countdown" class="cd-inline mt-4 text-2xl md:text-3xl">
+        <span class="cd-box" id="cd-hours">23</span>
+        <span>:</span>
+        <span class="cd-box" id="cd-minutes">53</span>
+        <span>:</span>
+        <span class="cd-box" id="cd-seconds">23</span>
+      </div>
+      <div class="mt-6">
+        <a href="#oferta" class="cta">Quero Aproveitar Antes Que Acabe</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       7. PERSONA — IDEAL PARA VOCÊ
+       ===================================== -->
+  <section class="bg-cream-warm px-5 py-14 md:py-20">
+    <div class="mx-auto max-w-container">
+      <h2 class="text-center text-[#3A1B09] text-2xl md:text-4xl font-extrabold uppercase tracking-tight mb-10">
+        Esta coleção é ideal pra você que:
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-[720px] mx-auto">
+
+        <div class="flex items-start gap-3 bg-[#F6FFF6] rounded-xl p-5 shadow-sm">
+          <span class="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#39B574] text-white font-bold text-sm mt-0.5">✓</span>
+          <div>
+            <h3 class="text-[#3A1B09] font-bold uppercase text-sm leading-tight tracking-wide">Está cansada da briga diária pra tirar o celular</h3>
+            <p class="mt-1.5 text-xs text-[#3A1B09]/70 leading-relaxed">Toda manhã vira a mesma novela. Ela acorda pedindo o celular, você nega, ela chora, você cede pra ter paz. Com a coleção, você tem o que colocar na mão dela antes da birra começar. Sem precisar de discurso. Sem precisar de sermão.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 bg-[#F6FFF6] rounded-xl p-5 shadow-sm">
+          <span class="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#39B574] text-white font-bold text-sm mt-0.5">✓</span>
+          <div>
+            <h3 class="text-[#3A1B09] font-bold uppercase text-sm leading-tight tracking-wide">Já tentou cortar o celular e cedeu na primeira birra</h3>
+            <p class="mt-1.5 text-xs text-[#3A1B09]/70 leading-relaxed">Você já sabe que cortar do dia pra noite não funciona. Aqui você não tira nada, você substitui. A sua filha troca o celular por algo melhor sem nem perceber que está sendo desmamada do celular.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 bg-[#F6FFF6] rounded-xl p-5 shadow-sm">
+          <span class="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#39B574] text-white font-bold text-sm mt-0.5">✓</span>
+          <div>
+            <h3 class="text-[#3A1B09] font-bold uppercase text-sm leading-tight tracking-wide">Está procurando uma brincadeira que sua filha não enjoe em 3 dias</h3>
+            <p class="mt-1.5 text-xs text-[#3A1B09]/70 leading-relaxed">São +150 bonecas em 30 temas diferentes. Sua filha pode brincar com uma nova por semana durante quase 3 anos antes de repetir.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 bg-[#F6FFF6] rounded-xl p-5 shadow-sm">
+          <span class="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#39B574] text-white font-bold text-sm mt-0.5">✓</span>
+          <div>
+            <h3 class="text-[#3A1B09] font-bold uppercase text-sm leading-tight tracking-wide">Briga com a sogra ou marido que sempre cede</h3>
+            <p class="mt-1.5 text-xs text-[#3A1B09]/70 leading-relaxed">Eles dizem "deixa, coitada" enquanto você vira a vilã do filme. Quando a sua filha estiver concentrada montando boneca calada na mesa, o discurso muda sozinho. Você não precisa discutir, a boneca discute por você.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 bg-[#F6FFF6] rounded-xl p-5 shadow-sm">
+          <span class="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#39B574] text-white font-bold text-sm mt-0.5">✓</span>
+          <div>
+            <h3 class="text-[#3A1B09] font-bold uppercase text-sm leading-tight tracking-wide">Tem medo de atraso de fala, agressividade ou ansiedade</h3>
+            <p class="mt-1.5 text-xs text-[#3A1B09]/70 leading-relaxed">Você já ouviu da pediatra, da professora, das outras mães. Recortar, montar e brincar de boneca trabalha coordenação, fala, narrativa e foco. Exatamente o que o celular está roubando da sua filha agora.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 bg-[#F6FFF6] rounded-xl p-5 shadow-sm">
+          <span class="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#39B574] text-white font-bold text-sm mt-0.5">✓</span>
+          <div>
+            <h3 class="text-[#3A1B09] font-bold uppercase text-sm leading-tight tracking-wide">Quer ser a mãe presente que sua filha lembra na vida adulta</h3>
+            <p class="mt-1.5 text-xs text-[#3A1B09]/70 leading-relaxed">Daqui a 20 anos sua filha não vai lembrar dos vídeos do YouTube. Vai lembrar dos momentos que você proporcionou pra ela. As bonecas viram um marco de infância.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       8. TUDO QUE VOCÊ VAI RECEBER — CARD ÚNICO MARROM
+       ===================================== -->
+  <section class="bg-[#FBDEDA] px-5 py-14 md:py-20">
+    <div class="mx-auto max-w-container">
+      <h2 class="text-center text-[#3A1B09] text-2xl md:text-4xl font-extrabold uppercase tracking-tight mb-3">
+        Tudo o que você vai receber
+      </h2>
+      <p class="text-center text-[#3A1B09]/80 text-sm md:text-base mb-10">
+        Tudo organizado em <strong>30 temas</strong> pra sua filha nunca enjoar<br>
+        e você sempre ter o que oferecer.
+      </p>
+
+      <div class="bg-purple-deep rounded-3xl px-6 py-10 md:px-10 md:py-12 max-w-[640px] mx-auto text-center shadow-cardLg">
+        <span class="inline-block rounded-full bg-[#39B574] text-white text-[11px] md:text-xs font-bold uppercase tracking-wider px-4 py-1.5 mb-6">
+          ⚡ Acesso Imediato
+        </span>
+
+        <div class="mockup-wrap mb-8">
+          <img src="images/UPDT-Mockup-Basico-Bonecas-de-Papel-%281%29.webp" alt="Mockup da Coleção +150 Bonecas de Papel" width="300" height="380" draggable="false">
+        </div>
+
+        <h3 class="text-white text-lg md:text-xl font-extrabold uppercase tracking-tight mb-5">
+          +150 Bonecas de Papel
+        </h3>
+
+        <ul class="text-left flex flex-col gap-3 text-white max-w-md mx-auto">
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">+150 Bonecas espalhadas dentro de 30 temas</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 1: Princesa</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 2: Fada</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 3: Sereia</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 4: Bailarina</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 5: Festa do Pijama</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 6: Praia</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 7: Unicórnio</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 8: Escola</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 9: Aniversário</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 10: Fazenda</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 11: Espaço</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 12: Super-Herói</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 13: Doceria</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 14: Cabeleireira</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 15: Surfista</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 16: Jardim</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 17: Esportes</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 18: Natal</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 19: Halloween</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 20: Carnaval</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 21: Copa do Mundo</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 22: Policial</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 23: Pop Star</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 24: Veterinária</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 25: Viajante</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 26: Festa Junina</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 27: Cozinheira</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 28: Páscoa</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 29: Professores</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Tema 30: Piratas</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Guarda-roupa completo por boneca (2 conjuntos, 3 acessórios, cabelo trocável, sapatos)</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Guia de Boas-Vindas</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Truque do Dedão</span></li>
+        </ul>
+
+        <hr class="border-white/15 my-6">
+
+        <p class="text-[#E7B66F] text-[11px] md:text-xs font-bold uppercase tracking-[0.18em] mb-4">
+          Especificações técnicas
+        </p>
+
+        <ul class="text-left flex flex-col gap-3 text-white max-w-md mx-auto">
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Folha A4 em escala real</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Ilustração kawaii chibi colorida</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Primeira boneca em 5 minutos após impressão</span></li>
+          <li class="flex items-start gap-3"><span class="check mt-1">✓</span><span class="text-sm md:text-base">Imprime em qualquer impressora ou papelaria de bairro</span></li>
+        </ul>
+
+        <a href="#oferta" class="cta mt-10 w-full max-w-[340px] mx-auto block text-center">
+          Quero Isso Tudo Agora Com Desconto
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       9. CHAMADA DE BÔNUS
+       ===================================== -->
+  <section class="bg-[#FBDEDA] px-5 pt-4 pb-8 md:pb-12">
+    <div class="mx-auto max-w-container text-center">
+      <p class="text-[#EE6352] text-xl md:text-2xl font-extrabold uppercase tracking-wide">
+        E não para por aí... tem mais!
+      </p>
+      <p class="mt-2 text-[#3A1B09]/70 italic">Você também vai receber...</p>
+      <div class="mt-4 inline-block rounded-full bg-[#EE6352] text-white px-5 py-2 text-sm md:text-base font-bold uppercase tracking-wide">
+        🔥 6 Bônus Exclusivos
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       10. CARDS DE BÔNUS (10 CARDS)
+       ===================================== -->
+  <section class="bg-[#FBDEDA] px-5 pb-16">
+    <div class="mx-auto max-w-wide grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+
+      <!-- Bônus #1 — Kit 12 Casinhas de Papel para Montar -->
+      <article class="rounded-2xl bg-cream-warm shadow-md flex flex-col overflow-hidden">
+        <div class="relative">
+          <img src="images/Mockup-B1-Boneca-de-Papel.webp" alt="Mockup do Bônus 1" class="w-full aspect-square object-cover" width="400" height="400" decoding="async" draggable="false">
+          <span class="absolute top-3 right-3 rounded bg-[#F1C40F] px-2 py-0.5 text-[10px] font-bold uppercase text-[#3A1B09] shadow">Bônus #1</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="text-sm font-bold text-[#3A1B09] leading-tight text-center">Kit 12 Casinhas de Papel para Montar</h3>
+          <p class="mt-2 text-xs text-[#3A1B09]/70 leading-relaxed">12 casinhas imprimíveis em A4 pra sua filha ter ONDE brincar com as bonecas, não só com o que. Cenários prontos que viram parte da brincadeira e prendem a atenção da criança por muito mais tempo.</p>
+          <ul class="mt-3 space-y-1.5 text-xs text-[#3A1B09]">
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> 12 casinhas temáticas diferentes</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Cenário completo pra cada brincadeira</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Sua filha tem onde brincar, não só com o que brincar</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Multiplica horas de uso de cada boneca</li>
+          </ul>
+          <div class="mt-auto pt-5">
+            <div class="bg-[#333333] text-white text-center rounded-md py-2.5 text-xs font-bold">
+              Valor: <s class="text-red-400">R$27,00</s> <span class="text-[#8CEE7A]">GRÁTIS</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bônus #2 — +50 Pets de Papel -->
+      <article class="rounded-2xl bg-cream-warm shadow-md flex flex-col overflow-hidden">
+        <div class="relative">
+          <img src="images/Mockup-B2-Boneca-de-Papel.webp" alt="Mockup do Bônus 2" class="w-full aspect-square object-cover" width="400" height="400" decoding="async" draggable="false">
+          <span class="absolute top-3 right-3 rounded bg-[#F1C40F] px-2 py-0.5 text-[10px] font-bold uppercase text-[#3A1B09] shadow">Bônus #2</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="text-sm font-bold text-[#3A1B09] leading-tight text-center">+50 Pets de Papel</h3>
+          <p class="mt-2 text-xs text-[#3A1B09]/70 leading-relaxed">50 pets imprimíveis (cachorros, gatos, coelhos, hamsters, passarinhos e mais) com acessórios próprios. Sua filha vira a dona dos bichinhos, cuida deles e leva pra brincar com as bonecas, ganhando um monte de bichinhos novos pra inventar brincadeiras.</p>
+          <ul class="mt-3 space-y-1.5 text-xs text-[#3A1B09]">
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> 5 pets por folha × 10 folhas (50 pets totais)</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Cachorros, gatos, coelhos, hamsters, passarinhos e mais</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Cada pet com acessórios próprios</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Conecta com Veterinária, Fazenda, Festa do Pijama, Escola e Casa</li>
+          </ul>
+          <div class="mt-auto pt-5">
+            <div class="bg-[#333333] text-white text-center rounded-md py-2.5 text-xs font-bold">
+              Valor: <s class="text-red-400">R$17,90</s> <span class="text-[#8CEE7A]">GRÁTIS</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bônus #3 — +50 Itens de Camarim e Beleza -->
+      <article class="rounded-2xl bg-cream-warm shadow-md flex flex-col overflow-hidden">
+        <div class="relative">
+          <img src="images/Mockup-B3-Boneca-de-Papel.webp" alt="Mockup do Bônus 3" class="w-full aspect-square object-cover" width="400" height="400" decoding="async" draggable="false">
+          <span class="absolute top-3 right-3 rounded bg-[#F1C40F] px-2 py-0.5 text-[10px] font-bold uppercase text-[#3A1B09] shadow">Bônus #3</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="text-sm font-bold text-[#3A1B09] leading-tight text-center">+50 Itens de Camarim e Beleza</h3>
+          <p class="mt-2 text-xs text-[#3A1B09]/70 leading-relaxed">50 itens imprimíveis de salão e camarim (escova, batom, perfume, esmalte, secador, paleta de maquiagem e mais). Sua filha brinca de arrumar a boneca antes da festa, da escola ou do show, do jeitinho que toda menina ama.</p>
+          <ul class="mt-3 space-y-1.5 text-xs text-[#3A1B09]">
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> 5 itens por folha × 10 folhas (50 itens totais)</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Escova, pente, batom, espelhinho, perfume, esmalte e mais</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Secador, prancha, paleta de maquiagem, cremes e mais</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Conecta com Pop Star, Bailarina, Aniversário e Festa do Pijama</li>
+          </ul>
+          <div class="mt-auto pt-5">
+            <div class="bg-[#333333] text-white text-center rounded-md py-2.5 text-xs font-bold">
+              Valor: <s class="text-red-400">R$17,90</s> <span class="text-[#8CEE7A]">GRÁTIS</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bônus #4 — +30 Comidinhas e Pratos de Papel -->
+      <article class="rounded-2xl bg-cream-warm shadow-md flex flex-col overflow-hidden">
+        <div class="relative">
+          <img src="images/Mockup-B4-Boneca-de-Papel.webp" alt="Mockup do Bônus 4" class="w-full aspect-square object-cover" width="400" height="400" decoding="async" draggable="false">
+          <span class="absolute top-3 right-3 rounded bg-[#F1C40F] px-2 py-0.5 text-[10px] font-bold uppercase text-[#3A1B09] shadow">Bônus #4</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="text-sm font-bold text-[#3A1B09] leading-tight text-center">+30 Comidinhas e Pratos de Papel</h3>
+          <p class="mt-2 text-xs text-[#3A1B09]/70 leading-relaxed">30 comidinhas imprimíveis (pizzas, hambúrgueres, bolos, sucos, frutas, picolés e mais) pra sua filha brincar de cozinhar e fazer festinha com as bonecas. Vira tema central de várias brincadeiras de "vamos lanchar".</p>
+          <ul class="mt-3 space-y-1.5 text-xs text-[#3A1B09]">
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> 5 comidinhas por folha × 6 folhas (30 comidinhas totais)</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Pizzas, hambúrgueres, bolos, sucos, frutas, picolés e mais</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Sua filha brinca de "vamos lanchar" e "vamos cozinhar"</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Conecta com Chef, Aniversário, Páscoa, Natal e Escola</li>
+          </ul>
+          <div class="mt-auto pt-5">
+            <div class="bg-[#333333] text-white text-center rounded-md py-2.5 text-xs font-bold">
+              Valor: <s class="text-red-400">R$17,90</s> <span class="text-[#8CEE7A]">GRÁTIS</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bônus #5 — +30 Bebês e Filhinhos das Bonecas -->
+      <article class="rounded-2xl bg-cream-warm shadow-md flex flex-col overflow-hidden">
+        <div class="relative">
+          <img src="images/Mockup-B5-Boneca-de-Papel.webp" alt="Mockup do Bônus 5" class="w-full aspect-square object-cover" width="400" height="400" decoding="async" draggable="false">
+          <span class="absolute top-3 right-3 rounded bg-[#F1C40F] px-2 py-0.5 text-[10px] font-bold uppercase text-[#3A1B09] shadow">Bônus #5</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="text-sm font-bold text-[#3A1B09] leading-tight text-center">+30 Bebês e Filhinhos das Bonecas</h3>
+          <p class="mt-2 text-xs text-[#3A1B09]/70 leading-relaxed">30 bebês de papel imprimíveis (de colo, recém-nascidos, gêmeos, com chupeta, cobertor e mais). A boneca da sua filha vira mãe ou irmã mais velha e brinca de cuidar, igual você cuida dela.</p>
+          <ul class="mt-3 space-y-1.5 text-xs text-[#3A1B09]">
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> 6 bebês por folha × 5 folhas (30 bebês totais)</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Bebês de colo, recém-nascidos, gêmeos e mais</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Com chupeta, cobertor e acessórios</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> A boneca vira mãe ou irmã e brinca de cuidar</li>
+          </ul>
+          <div class="mt-auto pt-5">
+            <div class="bg-[#333333] text-white text-center rounded-md py-2.5 text-xs font-bold">
+              Valor: <s class="text-red-400">R$17,90</s> <span class="text-[#8CEE7A]">GRÁTIS</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bônus #6 — Mini-Kit Irmão / Amiguinho -->
+      <article class="rounded-2xl bg-cream-warm shadow-md flex flex-col overflow-hidden">
+        <div class="relative">
+          <img src="images/Mockup-B6-Boneca-de-Papel.webp" alt="Mockup do Bônus 6" class="w-full aspect-square object-cover" width="400" height="400" decoding="async" draggable="false">
+          <span class="absolute top-3 right-3 rounded bg-[#F1C40F] px-2 py-0.5 text-[10px] font-bold uppercase text-[#3A1B09] shadow">Bônus #6</span>
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <h3 class="text-sm font-bold text-[#3A1B09] leading-tight text-center">Mini-Kit Irmão / Amiguinho</h3>
+          <p class="mt-2 text-xs text-[#3A1B09]/70 leading-relaxed">20 bonecos de papel imprimíveis pra sua filha montar brincadeira de família, sala de aula, festa de aniversário ou irmãos. Aumenta o número de personagens da brincadeira e abre muito mais ideias de história pra inventar.</p>
+          <ul class="mt-3 space-y-1.5 text-xs text-[#3A1B09]">
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> 5 bonecos por folha × 4 folhas (20 bonecos totais)</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Versão menino com roupas e acessórios próprios</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Brincadeira de família, escola e aniversário</li>
+            <li class="flex items-start gap-2"><span class="text-[#39B574] font-bold">✓</span> Aumenta o número de personagens sem competir com a boneca principal</li>
+          </ul>
+          <div class="mt-auto pt-5">
+            <div class="bg-[#333333] text-white text-center rounded-md py-2.5 text-xs font-bold">
+              Valor: <s class="text-red-400">R$17,90</s> <span class="text-[#8CEE7A]">GRÁTIS</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+
+    </div>
+  </section>
+
+  <!-- =====================================
+       10b. BANNER ⏰ ÚLTIMA CHANCE
+       ===================================== -->
+  <div class="w-full bg-[#FF2C2C] text-white text-center px-4 py-3 text-xs md:text-sm font-bold uppercase tracking-wider">
+    ⏰ Última chance — oferta termina hoje
+  </div>
+
+  <!-- =====================================
+       11. OFERTA — PLANOS DE PREÇO
+       ===================================== -->
+  <section id="oferta" class="bg-[#FDF6F7] px-5 py-14 md:py-20">
+    <div class="mx-auto max-w-container">
+
+      <h2 class="text-center text-[#3A1B09] text-2xl md:text-4xl font-extrabold uppercase tracking-tight mb-3">
+        Garanta o acesso antes que a oferta acabe
+      </h2>
+      <p class="text-center text-[#3A1B09]/70 italic mb-10">
+        ⚡ 92% das mães escolhem a opção completa — não fique de fora
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[720px] mx-auto">
+
+        <!-- Plano Básico -->
+        <div class="bg-white rounded-2xl p-6 md:p-8 shadow-cardLg flex flex-col items-center text-center">
+          <h3 class="text-lg font-bold text-[#3A1B09] uppercase tracking-wide">Plano Básico</h3>
+          <div class="mockup-wrap my-5">
+            <img src="images/UPDT-Mockup-Basico-Bonecas-de-Papel-%281%29.webp" alt="Mockup Plano Básico" width="280" height="336" draggable="false">
+          </div>
+          <ul class="space-y-2 text-sm text-[#3A1B09] text-left w-full mb-5">
+            <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> +150 Bonecas em 30 Temas</li>
+            <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> Guarda-roupa completo por boneca</li>
+            <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> Guia de Boas-Vindas com método de uso</li>
+            <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> Imprime em qualquer impressora ou papelaria</li>
+          </ul>
+          <p class="text-xs text-gray-500">de <s>R$47,90</s> por:</p>
+          <p class="text-4xl md:text-5xl font-extrabold text-[#3A1B09] leading-none mt-1">R$17,90</p>
+          <p class="text-xs text-gray-500 mt-1">ou 3x de R$5,97 no cartão</p>
+          <span class="mt-3 inline-block rounded bg-[#8CEE7A] px-3 py-1 text-[11px] font-bold text-green-900">
+            Você economiza R$30,00
+          </span>
+          <a href="https://pay.wiapy.com/TA5fUCJbCY8" class="cta mt-6 w-full text-center">QUERO SOMENTE O BÁSICO</a>
+          <img src="images/AVISO-Plano-Basico-B-G-Cristao.png" alt="Aviso Plano Básico" class="mt-4 w-full h-auto" draggable="false">
+        </div>
+
+        <!-- Plano Completo (DESTAQUE — ROXO PROFUNDO) -->
+        <div class="relative bg-purple-deep rounded-2xl p-6 md:p-8 shadow-cardLg flex flex-col items-center text-center text-white">
+          <span class="pulse-glow absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-[#39B574] px-5 py-1.5 text-[11px] font-bold uppercase text-white whitespace-nowrap shadow-lg">
+            ⚡ Mais Vendido
+          </span>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#FF8A80] mt-2">⏰ Última chance — oferta termina hoje</p>
+          <h3 class="text-lg font-bold uppercase tracking-wide text-[#E7B66F] mt-1">Plano Completo</h3>
+          <p class="text-[11px] text-[#8CEE7A] font-bold uppercase tracking-wider mt-0.5">⚡ 6 bônus + 1 extra inclusos</p>
+
+          <div class="mockup-wrap my-5">
+            <img src="images/UPDT-Mockup-Completo-Bonecas-de-Papel-%281%29.webp" alt="Mockup Plano Completo" width="300" height="354" draggable="false">
+          </div>
+
+          <ul class="space-y-2 text-sm text-left w-full mb-5">
+            <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> +150 Bonecas em 30 Temas</li>
+            <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> Guarda-roupa completo por boneca</li>
+            <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> Guia de Boas-Vindas com método de uso</li>
+            <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> Imprime em qualquer impressora ou papelaria</li>
+            <li class="flex items-start gap-2"><span>🎁</span> <strong>Bônus #1</strong> Kit 12 Casinhas de Papel para Montar</li>
+            <li class="flex items-start gap-2"><span>🎁</span> <strong>Bônus #2</strong> +50 Pets de Papel</li>
+            <li class="flex items-start gap-2"><span>🎁</span> <strong>Bônus #3</strong> +50 Itens de Camarim e Beleza</li>
+            <li class="flex items-start gap-2"><span>🎁</span> <strong>Bônus #4</strong> +30 Comidinhas e Pratos de Papel</li>
+            <li class="flex items-start gap-2"><span>🎁</span> <strong>Bônus #5</strong> +30 Bebês e Filhinhos das Bonecas</li>
+            <li class="flex items-start gap-2"><span>🎁</span> <strong>Bônus #6</strong> Mini-Kit Irmão / Amiguinho</li>
+            <li class="flex items-start gap-2"><span>🎁</span> <strong>Bônus EXTRA</strong> Atualizações Mensais Gratuitas</li>
+            <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> <strong>Acesso Imediato e Vitalício</strong></li>
+          </ul>
+
+          <p class="text-xs text-white/60">de <s>R$143,50</s> por:</p>
+          <p class="text-4xl md:text-5xl font-extrabold text-[#39B574] leading-none mt-1">R$27,00</p>
+          <p class="text-xs text-white/60 mt-1">ou 3x de R$9,00 no cartão</p>
+          <span class="mt-3 inline-block rounded bg-[#8CEE7A] px-3 py-1 text-[11px] font-bold text-green-900">
+            Você economiza R$116,50
+          </span>
+          <a href="https://pay.wiapy.com/XhXCm2vnkSL" class="cta mt-6 w-full text-center">SIM, QUERO O COMPLETO AGORA</a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================
+       12. DEPOIMENTOS
+       ===================================== -->
+  <section class="bg-white px-5 py-14 md:py-20">
+    <div class="mx-auto max-w-container">
+      <h2 class="text-center text-[#3A1B09] text-2xl md:text-4xl font-extrabold uppercase tracking-tight mb-3">
+        Veja o que as outras mães estão dizendo
+      </h2>
+      <p class="text-center text-[#3A1B09]/70 text-base italic mb-10">
+        Leia depoimentos de quem já virou a chave da briga diária pelo celular.
+      </p>
+
+      <div class="testi-carousel" id="testiCarousel">
+        <button class="testi-arrow testi-arrow-prev" id="testiPrev" aria-label="Depoimento anterior">‹</button>
+
+        <div class="testi-viewport">
+          <div class="testi-track" id="testiTrack" style="transform: translateX(0%);">
+
+            <!-- Depoimento 1 — Larissa / Manuela (Tablet esquecido) -->
+            <article class="testi-slide">
+              <img src="images/Prova-Social-05-Boneca-de-Papel.webp" alt="Manuela brincando no tapete enquanto o tablet fica esquecido no sofá" class="testi-photo" loading="lazy" draggable="false">
+              <div class="testi-content">
+                <span class="stars">★★★★★</span>
+                <p class="testi-quote">"Cinco minutos depois que comecei a recortar com ela, esqueceu o tablet no sofá. Quando vi, tava brincando há mais de uma hora sozinha. Eu nunca tinha visto isso."</p>
+                <p class="testi-author">Larissa, 31 anos</p>
+                <p class="testi-relation">Mãe da Manuela, 6 anos</p>
+              </div>
+            </article>
+
+            <!-- Depoimento 2 — Camila / Sophia (Sentar junto) -->
+            <article class="testi-slide">
+              <img src="images/Prova-Social-06-Boneca-de-Papel.webp" alt="Selfie da Camila com a filha Sophia sentadas na mesa com bonecas de papel" class="testi-photo" loading="lazy" draggable="false">
+              <div class="testi-content">
+                <span class="stars">★★★★★</span>
+                <p class="testi-quote">"Foi a primeira vez em meses que ela me pediu pra sentar e fazer alguma coisa JUNTO. Sem TV, sem celular. Só a gente, tesoura e papel. Eu paguei R$27 mas levei uma manhã que não tem preço."</p>
+                <p class="testi-author">Camila, 29 anos</p>
+                <p class="testi-relation">Mãe da Sophia, 7 anos</p>
+              </div>
+            </article>
+
+            <!-- Depoimento 3 — Daniela / Alice (Olha o que eu fiz) -->
+            <article class="testi-slide">
+              <img src="images/Prova-Social-07-Boneca-de-Papel.webp" alt="Alice sorrindo mostrando uma boneca de papel que acabou de montar" class="testi-photo" loading="lazy" draggable="false">
+              <div class="testi-content">
+                <span class="stars">★★★★★</span>
+                <p class="testi-quote">"Toda boneca que ela termina ela corre pra me mostrar. Já são DEZ. A geladeira virou uma galeria. Achei que ia enjoar em 2 dias e já faz 3 semanas que é a brincadeira favorita."</p>
+                <p class="testi-author">Daniela, 33 anos</p>
+                <p class="testi-relation">Mãe da Alice, 6 anos</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <button class="testi-arrow testi-arrow-next" id="testiNext" aria-label="Próximo depoimento">›</button>
+
+        <div class="testi-dots" id="testiDots">
+          <button class="testi-dot active" data-index="0" aria-label="Ir para depoimento 1"></button>
+          <button class="testi-dot" data-index="1" aria-label="Ir para depoimento 2"></button>
+          <button class="testi-dot" data-index="2" aria-label="Ir para depoimento 3"></button>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="#oferta" class="cta">Quero Essa Transformação Pra Minha Filha</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       13. GARANTIA VITALÍCIA
+       ===================================== -->
+  <section class="bg-mint-soft px-5 py-14 md:py-16">
+    <div class="mx-auto max-w-container">
+      <div class="bg-white rounded-2xl p-6 md:p-10 shadow-sm">
+        <div class="flex items-center gap-3 mb-4 justify-center md:justify-start">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#39B574" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <h2 class="text-[#3A1B09] text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-tight">
+            Você tem garantia de 30 dias na Coleção de Bonecas de Papel
+          </h2>
+        </div>
+
+        <p class="text-[#3A1B09]/80 text-sm md:text-base">
+          Isso significa que, <strong>nos primeiros 30 dias após a compra</strong>, se você achar que:
+        </p>
+
+        <ul class="mt-4 space-y-2 text-[#3A1B09] text-sm">
+          <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> sua filha não se conectou com as bonecas</li>
+          <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> o método de uso não funciona pra rotina de vocês</li>
+          <li class="flex items-start gap-2"><span class="check mt-0.5">✓</span> ou simplesmente não quer continuar com a coleção</li>
+        </ul>
+
+        <p class="mt-5 text-[#3A1B09] text-sm md:text-base">
+          👉 você pode solicitar o reembolso. <strong>Sem burocracia. Sem explicação obrigatória.</strong>
+        </p>
+
+        <p class="mt-5 text-[#3A1B09]/70 text-sm italic">
+          Essa garantia existe porque a gente sabe que você já tentou outras coisas e cedeu. Aqui o risco fica do nosso lado, não do seu. <strong>Se sua filha não conectar com a nossa coleção de +150 Bonecas de Papel, você pega seu dinheiro de volta inteiro.</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       14. COMO É O ACESSO (4 PASSOS)
+       ===================================== -->
+  <section class="bg-white px-5 py-14 md:py-20">
+    <div class="mx-auto max-w-container">
+      <h2 class="text-center text-[#3A1B09] text-2xl md:text-4xl font-extrabold uppercase tracking-tight mb-3">
+        Como é o Acesso
+      </h2>
+      <p class="text-center text-[#3A1B09]/70 italic mb-10">
+        Passo a passo
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+        <div class="bg-pink-soft rounded-xl p-4 text-center shadow-sm">
+          <div class="w-9 h-9 mx-auto rounded-full bg-[#39B574] text-white text-base font-extrabold flex items-center justify-center mb-2">1</div>
+          <h3 class="text-sm font-bold text-[#3A1B09] mb-1 leading-tight">Conclua sua compra</h3>
+          <p class="text-[11px] text-[#3A1B09]/70 leading-snug">Após o pagamento, o acesso é liberado automaticamente.</p>
+        </div>
+        <div class="bg-pink-soft rounded-xl p-4 text-center shadow-sm">
+          <div class="w-9 h-9 mx-auto rounded-full bg-[#39B574] text-white text-base font-extrabold flex items-center justify-center mb-2">2</div>
+          <h3 class="text-sm font-bold text-[#3A1B09] mb-1 leading-tight">Receba no WhatsApp</h3>
+          <p class="text-[11px] text-[#3A1B09]/70 leading-snug">Você recebe a coleção completa direto no WhatsApp.</p>
+        </div>
+        <div class="bg-pink-soft rounded-xl p-4 text-center shadow-sm">
+          <div class="w-9 h-9 mx-auto rounded-full bg-[#39B574] text-white text-base font-extrabold flex items-center justify-center mb-2">3</div>
+          <h3 class="text-sm font-bold text-[#3A1B09] mb-1 leading-tight">Entregue para sua filha</h3>
+          <p class="text-[11px] text-[#3A1B09]/70 leading-snug">Pronto. Sua filha começa a brincar concentrada em poucos minutos.</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="#oferta" class="cta">Quero Começar Agora Mesmo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       15. FAQ
+       ===================================== -->
+  <section class="bg-white px-5 py-14 md:py-20">
+    <div class="mx-auto max-w-container">
+      <h2 class="text-center text-[#3A1B09] text-2xl md:text-4xl font-extrabold uppercase tracking-tight mb-10">
+        Perguntas Frequentes
+      </h2>
+
+      <div class="space-y-0">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Pra que idade serve essa coleção?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p>Foi pensada pra meninas de 4 a 10 anos. Crianças menores conseguem brincar com a mãe recortando e a partir de 6 anos elas já recortam sozinhas com tesoura sem ponta.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Eu preciso ter impressora em casa?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p>Não. Você pode imprimir em qualquer papelaria. Cada boneca cabe em 1 folha A4 vertical.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>A boneca rasga em 2 dias?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p>Não se você seguir o método. O Guia de Boas-Vindas mostra como encapar com durex transparente largo, isso faz a boneca durar semanas mesmo de uso pesado.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Eu não sou criativa, vou dar conta?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p>Sim. A boneca já vem pronta, você só imprime e recorta. Não precisa desenhar nada nem ter habilidade artística.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>E se a minha filha enjoar rápido?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p>São +150 bonecas em 30 temas diferentes. Ela teria que brincar com uma boneca nova por dia durante 3 meses pra repetir.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>O acesso é imediato?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p>Sim. Após a confirmação do pagamento, o link pra baixar é liberado automaticamente no seu WhatsApp e e-mail.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Tem mensalidade ou é vitalício?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p>Vitalício. Você paga uma vez e tem acesso pra sempre. E o bônus de Atualizações Mensais Gratuitas te dá novos temas todo mês sem custo extra.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Como funciona a garantia de 30 dias?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p>Nos primeiros 30 dias, se você achar que a coleção não funcionou pra vocês, pede o reembolso. Sem burocracia, sem perguntas.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Quanto tempo demora pra montar a primeira boneca?</span>
+            <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p>Cerca de 5 minutos após a impressão. Depois disso, sua filha brinca sozinha trocando as roupinhas.</p></div>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="#oferta" class="cta">Quero Garantir Minha Vaga Com Desconto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================
+       16. FOOTER
+       ===================================== -->
+  <footer class="px-5 py-8 text-center" style="background-color: #000000; background-image: none;">
+    <p class="text-white/60 text-xs max-w-2xl mx-auto leading-relaxed">
+      Copyright © 2026 | Todos os direitos reservados.
+      <br><br>
+      Este site não é afiliado ao Facebook™, Instagram™, Google™ ou qualquer outra plataforma mencionada. Todos os direitos sobre a obra <strong>"Maria Criativa: Bonecas de Papel"</strong> são reservados à <strong>Maria Criativa</strong>, nos termos da Lei nº 9.610/98 (Lei de Direitos Autorais).
+      <br><br>
+      A reprodução não autorizada desta publicação, no todo ou em parte, por quaisquer meios, constitui violação dos direitos autorais (Art. 184 do Código Penal e Lei 9.610/98), sujeitando os infratores às sanções civis e criminais previstas na legislação aplicável.
+    </p>
+  </footer>
+
+  <!-- =====================================
+       JAVASCRIPT — Data + FAQ + Countdown
+       ===================================== -->
+  <script>
+    // ===== Data dinâmica na urgency bar =====
+    (function() {
+      const el = document.getElementById('today-date');
+      if (!el) return;
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      el.textContent = `${dd}/${mm}/${yyyy}`;
+    })();
+
+    // ===== FAQ accordion =====
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        const answer = btn.nextElementSibling;
+        answer.classList.toggle('open', !expanded);
+      });
+    });
+
+    // ===== Countdown =====
+    (function() {
+      const hoursEl   = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+      if (!hoursEl) return;
+
+      function getEndOfDay() {
+        const d = new Date();
+        d.setHours(23, 59, 59, 999);
+        return d;
+      }
+      let end = getEndOfDay();
+
+      function tick() {
+        let diff = end - new Date();
+        if (diff <= 0) {
+          end = getEndOfDay();
+          diff = end - new Date();
+        }
+        const h = Math.floor(diff / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        hoursEl.textContent   = String(h).padStart(2, '0');
+        minutesEl.textContent = String(m).padStart(2, '0');
+        secondsEl.textContent = String(s).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // ===== Carrossel de Depoimentos (setas + dots + swipe) =====
+    (function() {
+      const carousel = document.getElementById('testiCarousel');
+      if (!carousel) return;
+      const track   = document.getElementById('testiTrack');
+      const prevBtn = document.getElementById('testiPrev');
+      const nextBtn = document.getElementById('testiNext');
+      const dots    = carousel.querySelectorAll('.testi-dot');
+      const slides  = track.querySelectorAll('.testi-slide');
+      const total   = slides.length;
+      let current   = 0;
+
+      function update() {
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      function go(delta) {
+        current = (current + delta + total) % total;
+        update();
+      }
+
+      prevBtn.addEventListener('click', () => go(-1));
+      nextBtn.addEventListener('click', () => go(1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { current = i; update(); }));
+
+      // Swipe touch
+      let startX = 0, deltaX = 0, dragging = false;
+      const viewport = carousel.querySelector('.testi-viewport');
+      viewport.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        dragging = true;
+      }, { passive: true });
+      viewport.addEventListener('touchmove', (e) => {
+        if (!dragging) return;
+        deltaX = e.touches[0].clientX - startX;
+      }, { passive: true });
+      viewport.addEventListener('touchend', () => {
+        if (!dragging) return;
+        if (Math.abs(deltaX) > 50) go(deltaX < 0 ? 1 : -1);
+        dragging = false;
+        deltaX = 0;
+      });
+
+      update();
+    })();
+
+    // ===== Carrossel: auto-scroll infinito + drag/swipe manual =====
+    document.querySelectorAll('.marquee').forEach(function(marquee) {
+      const track = marquee.querySelector('.marquee__track');
+      if (!track) return;
+
+      // velocidade base (px por frame ~ 60fps)
+      let speed = 0.6;
+      if (marquee.classList.contains('marquee--reverse')) speed = -0.5;
+      if (marquee.classList.contains('marquee--slow'))    speed = 0.4;
+
+      // metade do track (conteúdo está duplicado para loop infinito)
+      function halfWidth() { return track.scrollWidth / 2; }
+
+      // posiciona no meio para permitir scroll para qualquer lado
+      requestAnimationFrame(() => { marquee.scrollLeft = 1; });
+
+      // Estado
+      let paused = false;
+      let hovering = false;
+      let isDown = false;
+      let startX = 0;
+      let scrollStart = 0;
+      let lastInteraction = 0;
+      const RESUME_DELAY = 1500; // ms após soltar para retomar auto-scroll
+
+      // Pausa no hover (desktop)
+      marquee.addEventListener('mouseenter', () => { hovering = true; });
+      marquee.addEventListener('mouseleave', () => { hovering = false; isDown = false; marquee.classList.remove('is-dragging'); });
+
+      // Drag com mouse
+      marquee.addEventListener('mousedown', (e) => {
+        isDown = true;
+        paused = true;
+        startX = e.pageX;
+        scrollStart = marquee.scrollLeft;
+        marquee.classList.add('is-dragging');
+      });
+      window.addEventListener('mouseup', () => {
+        if (isDown) {
+          isDown = false;
+          marquee.classList.remove('is-dragging');
+          lastInteraction = performance.now();
+        }
+      });
+      marquee.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        marquee.scrollLeft = scrollStart - (e.pageX - startX);
+      });
+
+      // Touch handlers (mobile)
+      // touch-action: pan-x pan-y deixa o browser decidir a direção (axis-lock nativo):
+      // — gesto horizontal: o overflow-x: auto rola o carrossel sozinho
+      // — gesto vertical: a página rola normalmente
+      // O JS só precisa pausar o auto-scroll enquanto o usuário interage.
+      marquee.addEventListener('touchstart', () => {
+        paused = true;
+      }, { passive: true });
+      marquee.addEventListener('touchend', () => {
+        lastInteraction = performance.now();
+      }, { passive: true });
+
+      // Wheel horizontal também conta como interação
+      marquee.addEventListener('wheel', () => {
+        paused = true;
+        lastInteraction = performance.now();
+      }, { passive: true });
+
+      // Loop infinito + auto-scroll
+      function step() {
+        // Retoma auto-scroll após delay sem interação
+        if (paused && !isDown && (performance.now() - lastInteraction > RESUME_DELAY)) {
+          paused = false;
+        }
+
+        if (!paused && !hovering && !isDown) {
+          marquee.scrollLeft += speed;
+        }
+
+        // wrap-around — quando passa da metade, volta pro início (e vice-versa)
+        const half = halfWidth();
+        if (half > 0) {
+          if (marquee.scrollLeft >= half) {
+            marquee.scrollLeft -= half;
+            if (isDown) scrollStart -= half;
+          } else if (marquee.scrollLeft <= 0) {
+            marquee.scrollLeft += half;
+            if (isDown) scrollStart += half;
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+
+    // ===== Anti-clone: bloqueia menu, atalhos de DevTools e drag de imagens =====
+    (function() {
+      // Bloqueia menu de contexto (botão direito / long-press no mobile)
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        return false;
+      });
+
+      // Bloqueia atalhos comuns de DevTools / view-source / save-page
+      document.addEventListener('keydown', function(e) {
+        const k = (e.key || '').toLowerCase();
+
+        // F12
+        if (e.key === 'F12') {
+          e.preventDefault();
+          return false;
+        }
+        // Ctrl+Shift+I (DevTools) / Ctrl+Shift+J (Console) / Ctrl+Shift+C (Inspect)
+        if (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) {
+          e.preventDefault();
+          return false;
+        }
+        // Ctrl+U (View Source)
+        if (e.ctrlKey && k === 'u') {
+          e.preventDefault();
+          return false;
+        }
+        // Ctrl+S (Save Page As)
+        if (e.ctrlKey && k === 's') {
+          e.preventDefault();
+          return false;
+        }
+        // Cmd equivalents (macOS)
+        if (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c')) {
+          e.preventDefault();
+          return false;
+        }
+        if (e.metaKey && k === 'u') {
+          e.preventDefault();
+          return false;
+        }
+      });
+
+      // Bloqueia drag-fantasma de imagens (mesmo com user-drag CSS, alguns browsers ignoram)
+      document.addEventListener('dragstart', function(e) {
+        if (e.target && e.target.tagName === 'IMG') {
+          e.preventDefault();
+          return false;
+        }
+      });
+
+      // Marca todas imagens existentes como não-arrastáveis
+      document.querySelectorAll('img').forEach(function(img) {
+        img.setAttribute('draggable', 'false');
+      });
+    })();
+  </script>
+
+
+</body></html>
